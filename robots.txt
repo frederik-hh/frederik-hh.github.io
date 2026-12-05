@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: [https://opal.qd.je/sitemap.xml](https://opal.qd.je/sitemap.xml)

@@ -1,6 +1,6 @@
 /* ==========================================================================
    OpalOS — landing page behaviour
-   Nav toggle, sticky header, scroll reveal, section spy, copy buttons, year.
+   Nav toggle, sticky header, scroll reveal, section spy, waitlist form, year.
    ========================================================================== */
 (function () {
   "use strict";
@@ -172,53 +172,55 @@
     }
   }
 
-  /* ---------- Copy buttons ---------- */
-  var copyButtons = Array.prototype.slice.call(document.querySelectorAll(".copy-btn"));
+  /* ---------- Waitlist form ---------- */
+  var waitlistForm = document.getElementById("waitlistForm");
 
-  var fallbackCopy = function (text) {
-    var field = document.createElement("textarea");
-    field.value = text;
-    field.setAttribute("readonly", "");
-    field.style.position = "fixed";
-    field.style.top = "-1000px";
-    field.style.opacity = "0";
-    document.body.appendChild(field);
-    field.select();
+  if (waitlistForm) {
+    var formStatus = document.getElementById("formStatus");
 
-    var ok = false;
-    try {
-      ok = document.execCommand("copy");
-    } catch (error) {
-      ok = false;
-    }
+    var setFormStatus = function (message, state) {
+      if (!formStatus) return;
+      formStatus.textContent = message;
+      formStatus.classList.toggle("is-ok", state === "ok");
+      formStatus.classList.toggle("is-error", state === "error");
+    };
 
-    document.body.removeChild(field);
-    return ok;
-  };
+    waitlistForm.addEventListener("submit", function (event) {
+      event.preventDefault();
 
-  copyButtons.forEach(function (button) {
-    var original = button.textContent;
-
-    button.addEventListener("click", function () {
-      var value = button.getAttribute("data-copy");
-      if (!value) return;
-
-      var done = function () {
-        button.textContent = "Copied";
-        button.classList.add("is-copied");
-        window.setTimeout(function () {
-          button.textContent = original;
-          button.classList.remove("is-copied");
-        }, 1800);
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(done, function () {
-          if (fallbackCopy(value)) done();
-        });
-      } else if (fallbackCopy(value)) {
-        done();
+      if (!waitlistForm.checkValidity()) {
+        waitlistForm.reportValidity();
+        setFormStatus("Please add your email and your full name so we can reach you.", "error");
+        return;
       }
+
+      var data = new FormData(waitlistForm);
+      var email = String(data.get("email") || "").trim();
+      var firstName = String(data.get("firstName") || "").trim();
+      var lastName = String(data.get("lastName") || "").trim();
+      var notes = String(data.get("notes") || "").trim();
+      var fullName = firstName + " " + lastName;
+
+      var body = [
+        "Name: " + fullName,
+        "Email: " + email,
+        notes ? "Notes: " + notes : "",
+        "",
+        "Sent from the OpalOS waitlist page."
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      var mailto =
+        "mailto:waitlist@opalsystems.dev" +
+        "?subject=" + encodeURIComponent("Waitlist request — " + fullName) +
+        "&body=" + encodeURIComponent(body);
+
+      setFormStatus(
+        "Opening your mail app with the details filled in — press send and you're on the list.",
+        "ok"
+      );
+      window.location.href = mailto;
     });
-  });
+  }
 })();

@@ -177,6 +177,9 @@
 
   if (waitlistForm) {
     var formStatus = document.getElementById("formStatus");
+    var submitBtn = waitlistForm.querySelector('button[type="submit"]');
+    var submitLabel = submitBtn ? submitBtn.textContent : "";
+    var WAITLIST_ENDPOINT = "https://formsubmit.co/ajax/waitlist@opalsystems.dev";
 
     var setFormStatus = function (message, state) {
       if (!formStatus) return;
@@ -195,32 +198,63 @@
       }
 
       var data = new FormData(waitlistForm);
-      var email = String(data.get("email") || "").trim();
-      var firstName = String(data.get("firstName") || "").trim();
-      var lastName = String(data.get("lastName") || "").trim();
-      var notes = String(data.get("notes") || "").trim();
-      var fullName = firstName + " " + lastName;
+      var payload = {
+        name:
+          String(data.get("firstName") || "").trim() +
+          " " +
+          String(data.get("lastName") || "").trim(),
+        email: String(data.get("email") || "").trim(),
+        notes: String(data.get("notes") || "").trim(),
+        _subject: "OpalOS waitlist request",
+        _captcha: "false"
+      };
 
-      var body = [
-        "Name: " + fullName,
-        "Email: " + email,
-        notes ? "Notes: " + notes : "",
-        "",
-        "Sent from the OpalOS waitlist page."
-      ]
-        .filter(Boolean)
-        .join("\n");
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending…";
+      }
 
-      var mailto =
-        "mailto:waitlist@opalsystems.dev" +
-        "?subject=" + encodeURIComponent("Waitlist request — " + fullName) +
-        "&body=" + encodeURIComponent(body);
+      setFormStatus("Sending your request…", "");
 
-      setFormStatus(
-        "Opening your mail app with the details filled in — press send and you're on the list.",
-        "ok"
-      );
-      window.location.href = mailto;
+      fetch(WAITLIST_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(function (response) {
+          return response.json();
+        })
+        .then(function (result) {
+          var ok = result && (result.success === true || result.success === "true");
+
+          if (ok) {
+            waitlistForm.reset();
+            setFormStatus(
+              "You're on the list. We'll email you when your build is ready.",
+              "ok"
+            );
+          } else {
+            setFormStatus(
+              "Couldn't send your request. Please try again, or write to waitlist@opalsystems.dev.",
+              "error"
+            );
+          }
+        })
+        .catch(function () {
+          setFormStatus(
+            "Couldn't send your request. Please try again, or write to waitlist@opalsystems.dev.",
+            "error"
+          );
+        })
+        .then(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = submitLabel;
+          }
+        });
     });
   }
 })();

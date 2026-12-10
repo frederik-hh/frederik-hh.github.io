@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev dashboard — Frederik Birlin</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f2efe9">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-app">
+<header class="app-bar">
+  <div class="wrap app-bar-inner">
+    <a class="brand" href="index.html">Frederik Birlin · Dev</a>
+    <div class="app-bar-right">
+      <span class="whoami" id="whoami"></span>
+      <button class="btn btn-ghost btn-sm" type="button" id="signOut">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap app-main" id="main">
+  <p class="kicker">Private area</p>
+  <h1 class="display">Project tracker</h1>
+  <p class="page-lede">
+    Set the status and write a note for each project. The server saves them to
+    <code>data/dashboard.json</code>.
+  </p>
+
+  <p class="form-status" id="dashStatus" role="status" aria-live="polite"></p>
+
+  <div class="dash-grid" id="projectList">
+    <p class="dash-loading">Loading projects…</p>
+  </div>
+
+  <section class="panel panel-quiet" aria-labelledby="secure-title">
+    <h2 id="secure-title">How this sign in works</h2>
+    <ul class="plain-list">
+      <li>Your password is stored as a scrypt hash in the server file <code>.env</code>. It is not in any page.</li>
+      <li>The server checks your name and password, then sets a private session cookie.</li>
+      <li>Only this server can read that cookie. It lasts 8 hours and ends when you sign out.</li>
+      <li>The page <code>dashboard.html</code> and the data behind it are refused without a session.</li>
+      <li>After six wrong tries from one address, the server waits ten minutes.</li>
+    </ul>
+  </section>
+</main>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

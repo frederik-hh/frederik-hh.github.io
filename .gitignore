@@ -1,0 +1,9 @@
+# Private login and server state
+.env
+data/*.tmp
+
+# System files
+.DS_Store
+Thumbs.db
+
+node_modules/

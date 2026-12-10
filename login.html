@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — Frederik Birlin</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f2efe9">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-auth">
+<main class="auth" id="main">
+  <div class="auth-card">
+    <a class="brand" href="index.html">Frederik Birlin</a>
+
+    <h1 class="display">Dev sign in</h1>
+    <p class="auth-lede">This area is private. Sign in to open the dev dashboard.</p>
+
+    <form class="auth-form" id="loginForm" novalidate>
+      <div class="field">
+        <label for="username">User</label>
+        <input id="username" name="username" type="text" autocomplete="username" spellcheck="false" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+
+      <button class="btn btn-primary btn-block" type="submit" id="loginBtn">Sign in</button>
+
+      <p class="form-status" id="loginStatus" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="auth-note">
+      The password is checked by the server. It is never stored in this page.
+    </p>
+
+    <a class="back-link" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6m0 0 5-5m-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to site
+    </a>
+  </div>
+</main>
+
+<script src="login.js"></script>
+</body>
+</html>

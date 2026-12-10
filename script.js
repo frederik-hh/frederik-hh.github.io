@@ -1,11 +1,14 @@
 /* ==========================================================================
-   OpalOS — landing page behaviour
-   Nav toggle, sticky header, scroll reveal, section spy, waitlist form, year.
+   Site behaviour: mobile nav, header state, clock, scroll reveal, mail form.
    ========================================================================== */
 (function () {
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (!reduceMotion.matches) {
+    document.documentElement.classList.add("js-reveal");
+  }
 
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById("year");
@@ -13,7 +16,22 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  /* ---------- Sticky header ---------- */
+  /* ---------- Local time ---------- */
+  var clock = document.getElementById("clock");
+
+  if (clock) {
+    var tick = function () {
+      var now = new Date();
+      var hh = String(now.getHours()).padStart(2, "0");
+      var mm = String(now.getMinutes()).padStart(2, "0");
+      clock.textContent = hh + ":" + mm;
+    };
+
+    tick();
+    setInterval(tick, 30000);
+  }
+
+  /* ---------- Header on scroll ---------- */
   var header = document.querySelector(".site-header");
 
   if (header) {
@@ -25,7 +43,7 @@
     window.addEventListener("scroll", updateHeader, { passive: true });
   }
 
-  /* ---------- Mobile nav toggle ---------- */
+  /* ---------- Mobile nav ---------- */
   var navToggle = document.getElementById("navToggle");
   var nav = document.getElementById("siteNav");
 
@@ -41,39 +59,16 @@
       nav.classList.toggle("is-open", !open);
     });
 
-    // Close after following an in-page link.
     nav.addEventListener("click", function (event) {
-      if (event.target.closest("a")) {
-        closeNav();
-      }
+      if (event.target.closest("a")) closeNav();
     });
 
-    // Escape closes the menu and returns focus to the toggle.
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && nav.classList.contains("is-open")) {
         closeNav();
         navToggle.focus();
       }
     });
-
-    // Clicking outside the open menu closes it.
-    document.addEventListener("click", function (event) {
-      if (!nav.classList.contains("is-open")) return;
-      if (nav.contains(event.target) || navToggle.contains(event.target)) return;
-      closeNav();
-    });
-
-    // Leaving the mobile breakpoint resets the menu.
-    var desktop = window.matchMedia("(min-width: 860px)");
-    var onBreakpointChange = function (event) {
-      if (event.matches) closeNav();
-    };
-
-    if (desktop.addEventListener) {
-      desktop.addEventListener("change", onBreakpointChange);
-    } else if (desktop.addListener) {
-      desktop.addListener(onBreakpointChange);
-    }
   }
 
   /* ---------- Scroll reveal ---------- */
@@ -85,33 +80,19 @@
         function (entries) {
           entries.forEach(function (entry) {
             if (!entry.isIntersecting) return;
-
-            // Stagger siblings slightly for a softer entrance.
-            var parent = entry.target.parentElement;
-            var index = 0;
-            if (parent) {
-              var siblings = Array.prototype.filter.call(parent.children, function (child) {
-                return child.classList.contains("reveal");
-              });
-              index = siblings.indexOf(entry.target);
-            }
-
-            entry.target.style.transitionDelay = Math.min(Math.max(index, 0), 5) * 70 + "ms";
             entry.target.classList.add("is-visible");
             revealObserver.unobserve(entry.target);
           });
         },
-        { rootMargin: "0px 0px -10% 0px", threshold: 0.08 }
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
       );
 
       revealItems.forEach(function (item) {
         revealObserver.observe(item);
       });
 
-      // Anything already in view on load shows immediately.
       revealItems.forEach(function (item) {
-        var rect = item.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.92) {
+        if (item.getBoundingClientRect().top < window.innerHeight * 0.95) {
           item.classList.add("is-visible");
           revealObserver.unobserve(item);
         }
@@ -123,138 +104,41 @@
     }
   }
 
-  /* ---------- Section spy ---------- */
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
+  /* ---------- Contact form: open the mail app ---------- */
+  var form = document.getElementById("contactForm");
 
-  if (navLinks.length && "IntersectionObserver" in window) {
-    var linkFor = {};
-    var targets = [];
+  if (form) {
+    var status = document.getElementById("contactStatus");
 
-    navLinks.forEach(function (link) {
-      var id = link.getAttribute("href").slice(1);
-      var section = document.getElementById(id);
-      if (!section) return;
-      linkFor[id] = link;
-      targets.push(section);
-    });
-
-    var setActive = function (id) {
-      navLinks.forEach(function (link) {
-        link.classList.toggle("is-active", link === linkFor[id]);
-      });
-    };
-
-    if (targets.length) {
-      var spyObserver = new IntersectionObserver(
-        function (entries) {
-          var best = null;
-
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            if (!best || entry.intersectionRatio > best.intersectionRatio) {
-              best = entry;
-            }
-          });
-
-          if (best) {
-            setActive(best.target.id);
-          }
-        },
-        {
-          rootMargin: "-42% 0px -50% 0px",
-          threshold: [0, 0.15, 0.4, 0.75, 1]
-        }
-      );
-
-      targets.forEach(function (section) {
-        spyObserver.observe(section);
-      });
-    }
-  }
-
-  /* ---------- Waitlist form ---------- */
-  var waitlistForm = document.getElementById("waitlistForm");
-
-  if (waitlistForm) {
-    var formStatus = document.getElementById("formStatus");
-    var submitBtn = waitlistForm.querySelector('button[type="submit"]');
-    var submitLabel = submitBtn ? submitBtn.textContent : "";
-    var WAITLIST_ENDPOINT = "https://formsubmit.co/ajax/waitlist@opalsystems.dev";
-
-    var setFormStatus = function (message, state) {
-      if (!formStatus) return;
-      formStatus.textContent = message;
-      formStatus.classList.toggle("is-ok", state === "ok");
-      formStatus.classList.toggle("is-error", state === "error");
-    };
-
-    waitlistForm.addEventListener("submit", function (event) {
+    form.addEventListener("submit", function (event) {
       event.preventDefault();
 
-      if (!waitlistForm.checkValidity()) {
-        waitlistForm.reportValidity();
-        setFormStatus("Please add your email and your full name so we can reach you.", "error");
+      var name = document.getElementById("cf-name").value.trim();
+      var email = document.getElementById("cf-email").value.trim();
+      var message = document.getElementById("cf-message").value.trim();
+
+      if (!name || !email || !message) {
+        if (status) {
+          status.textContent = "Add your name, your email and a message first.";
+          status.classList.add("is-error");
+          status.classList.remove("is-ok");
+        }
         return;
       }
 
-      var data = new FormData(waitlistForm);
-      var payload = {
-        name:
-          String(data.get("firstName") || "").trim() +
-          " " +
-          String(data.get("lastName") || "").trim(),
-        email: String(data.get("email") || "").trim(),
-        notes: String(data.get("notes") || "").trim(),
-        _subject: "OpalOS waitlist request",
-        _captcha: "false"
-      };
+      var subject = "Message from " + name;
+      var body = message + "\n\n" + name + "\n" + email;
+      window.location.href =
+        "mailto:hello@aviaworks.dev?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(body);
 
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending…";
+      if (status) {
+        status.textContent = "Opening your mail app with the message ready.";
+        status.classList.add("is-ok");
+        status.classList.remove("is-error");
       }
-
-      setFormStatus("Sending your request…", "");
-
-      fetch(WAITLIST_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(payload)
-      })
-        .then(function (response) {
-          return response.json();
-        })
-        .then(function (result) {
-          var ok = result && (result.success === true || result.success === "true");
-
-          if (ok) {
-            waitlistForm.reset();
-            setFormStatus(
-              "You're on the list. We'll email you when your build is ready.",
-              "ok"
-            );
-          } else {
-            setFormStatus(
-              "Couldn't send your request. Please try again, or write to waitlist@opalsystems.dev.",
-              "error"
-            );
-          }
-        })
-        .catch(function () {
-          setFormStatus(
-            "Couldn't send your request. Please try again, or write to waitlist@opalsystems.dev.",
-            "error"
-          );
-        })
-        .then(function () {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = submitLabel;
-          }
-        });
     });
   }
 })();

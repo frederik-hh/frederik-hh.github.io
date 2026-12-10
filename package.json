@@ -1,0 +1,13 @@
+{
+  "name": "frederik-birlin-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of Frederik Birlin, with a private dev dashboard.",
+  "scripts": {
+    "start": "node server.js",
+    "set-password": "node tools/init-env.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

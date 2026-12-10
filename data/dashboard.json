@@ -1,0 +1,39 @@
+{
+  "projects": [
+    {
+      "id": "aviaworks",
+      "name": "Aviaworks",
+      "page": "projects/aviaworks.html",
+      "status": "In development",
+      "note": "Game studio behind The Aircraft Simulator."
+    },
+    {
+      "id": "pangea-alliance",
+      "name": "Pangea Alliance",
+      "page": "projects/pangea-alliance.html",
+      "status": "Live",
+      "note": "Alliance inside The Airline Simulator."
+    },
+    {
+      "id": "android-launcher",
+      "name": "Android launcher",
+      "page": "projects/android-launcher.html",
+      "status": "In development",
+      "note": "Turns a phone or tablet into an Amazon Echo style device."
+    },
+    {
+      "id": "motchi",
+      "name": "motchi",
+      "page": "projects/motchi.html",
+      "status": "In development",
+      "note": "Discord bot for my servers."
+    },
+    {
+      "id": "future",
+      "name": "Future projects",
+      "page": "projects/future.html",
+      "status": "Planned",
+      "note": "New work goes here when it is ready."
+    }
+  ]
+}

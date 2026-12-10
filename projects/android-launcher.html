@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android launcher — Frederik Birlin</title>
+<meta name="description" content="An Android launcher in progress that turns a phone or tablet into an Amazon Echo style device.">
+<meta name="theme-color" content="#f2efe9">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header is-scrolled">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">Frederik Birlin</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="sr-only">Toggle navigation</span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="nav-dev" href="../login.html">Dev</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="detail">
+  <div class="wrap wrap-narrow">
+    <a class="back-link" href="../index.html#work">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6m0 0 5-5m-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All work
+    </a>
+
+    <p class="kicker">Android · Upcoming</p>
+    <h1 class="display">Android launcher</h1>
+    <p class="detail-lede">
+      An Android launcher that turns a phone or tablet into an Amazon Echo style device:
+      it sits on a shelf or a table and waits for your voice.
+    </p>
+
+    <div class="detail-image">
+      <img src="../assets/launcher.jpg" alt="Phone standing on a travertine table in warm light">
+    </div>
+
+    <dl class="detail-meta">
+      <div><dt>Platform</dt><dd>Android</dd></div>
+      <div><dt>Type</dt><dd>Home screen launcher</dd></div>
+      <div><dt>Made for</dt><dd>Devices left on a table</dd></div>
+      <div><dt>Stage</dt><dd>In development</dd></div>
+    </dl>
+
+    <div class="detail-body">
+      <section>
+        <h2>What it changes</h2>
+        <p>
+          The launcher replaces the home screen with a calm, large screen made for a device
+          that stays in one place. You speak to it instead of tapping through apps, and you
+          hear the answer out loud.
+        </p>
+        <p>
+          It is upcoming and still in development. Screenshots and the first public build
+          go on this page when they are ready.
+        </p>
+      </section>
+    </div>
+
+    <div class="detail-actions">
+      <a class="pill-btn" href="../index.html#contact">
+        Ask about the launcher
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <a class="brand" href="../index.html">Frederik Birlin</a>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <div class="socials">
+      <a href="https://github.com/frederik-hh">GitHub</a>
+      <a href="mailto:hello@aviaworks.dev">Email</a>
+      <a href="../login.html">Dev dashboard</a>
+    </div>
+    <p>© <span id="year">2026</span> Frederik Birlin</p>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

@@ -1,26 +1,24 @@
 <!DOCTYPE html>
-<title>OpalOS – Custom Android-based mobile OS by Opal Systems</title>
-<meta name="description" content="OpalOS is a custom mobile operating system by Opal Systems with its own recovery mode (ORM).">
-<link rel="canonical" href="https://opal.qd.je/">
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpalOS — Android with a little more soul</title>
-<meta name="description" content="OpalOS is a free, open-source Android-based mobile OS built on your terms: no telemetry, an honest battery readout, and Opal Recovery Mode when things go wrong.">
-<meta name="theme-color" content="#07070c">
-<meta name="color-scheme" content="dark">
+<title>Frederik Birlin — Portfolio</title>
+<meta name="description" content="Frederik Birlin builds flight simulation projects: Aviaworks, the studio behind The Aircraft Simulator, Pangea Alliance, motchi the Discord bot and an Android launcher.">
+<meta name="theme-color" content="#f2efe9">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@300..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" type="image/png" href="assets/opal-os-mark.png">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header" id="top">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="OpalOS home">
-      <img class="brand-logo" src="assets/opal-os-logo.png" alt="">
-    </a>
+    <a class="brand" href="#top">Frederik Birlin</a>
 
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
       <span class="nav-toggle-bar" aria-hidden="true"></span>
@@ -28,554 +26,271 @@
     </button>
 
     <nav class="site-nav" id="siteNav" aria-label="Main">
-      <ul>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#orm">Recovery</a></li>
-        <li><a href="#waitlist">Waitlist</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-dev" href="/login.html">Dev</a>
+      <span class="header-time" id="clock" aria-hidden="true"></span>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- ══════════════════ HERO ══════════════════ -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-glow" aria-hidden="true">
-      <span class="blob blob-a"></span>
-      <span class="blob blob-b"></span>
-      <span class="blob blob-c"></span>
+    <div class="hero-canvas" aria-hidden="true">
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <span class="blob b3"></span>
+      <span class="blob b4"></span>
+      <span class="blob b5"></span>
     </div>
-    <div class="hero-grid" aria-hidden="true"></div>
 
     <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">
-          <span class="dot" aria-hidden="true"></span>
-          OpalOS 1.6 “Aurora” · rolling out
+      <h1 class="display hero-name" id="hero-title">Frederik<br>Birlin</h1>
+
+      <div class="hero-foot">
+        <p class="hero-lede">
+          I run <strong>Aviaworks</strong>, the studio behind The Aircraft Simulator, and I
+          lead <strong>Pangea Alliance</strong> in The Airline Simulator. In the workshop:
+          <strong>motchi</strong>, a Discord bot, and an Android launcher that turns a phone
+          into an Amazon Echo style device.
         </p>
+      </div>
+    </div>
+  </section>
 
-        <h1 id="hero-title">
-          Android with a<br>
-          <span class="grad-text">little more soul.</span>
-        </h1>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span class="marquee-item">The Aircraft Simulator <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Aviaworks <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Pangea Alliance <span class="marquee-dot"></span></span>
+        <span class="marquee-item">motchi <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Android launcher <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Flight simulation <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Discord <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Voice assistants <span class="marquee-dot"></span></span>
+      </div>
+      <div class="marquee-group">
+        <span class="marquee-item">The Aircraft Simulator <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Aviaworks <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Pangea Alliance <span class="marquee-dot"></span></span>
+        <span class="marquee-item">motchi <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Android launcher <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Flight simulation <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Discord <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Voice assistants <span class="marquee-dot"></span></span>
+      </div>
+    </div>
+  </div>
 
-        <p class="lede">
-          A free, community-built mobile OS that stays quiet in the background and honest
-          on screen. No telemetry endpoints, no bundled ad SDKs, no surprises. Just the
-          phone you already own, running the way you'd expect it to.
+  <section class="section work" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 class="display" id="work-title">Selected work</h2>
+        <p class="section-meta">5 projects, two live</p>
+      </div>
+
+      <div class="work-grid">
+        <a class="work-item work-item--wide reveal" href="projects/aviaworks.html">
+          <div class="work-media">
+            <img src="assets/aviaworks.jpg" alt="White airliner model above a cream plinth" loading="lazy">
+          </div>
+          <div class="work-caption">
+            <h3>Aviaworks</h3>
+            <p>Game studio · In development</p>
+          </div>
+        </a>
+
+        <a class="work-item reveal" href="projects/pangea-alliance.html">
+          <div class="work-media">
+            <img src="assets/pangea.jpg" alt="Pale globe with thin flight route lines" loading="lazy">
+          </div>
+          <div class="work-caption">
+            <h3>Pangea Alliance</h3>
+            <p>Alliance · Live</p>
+          </div>
+        </a>
+
+        <a class="work-item reveal" href="projects/android-launcher.html">
+          <div class="work-media">
+            <img src="assets/launcher.jpg" alt="Phone standing on a travertine table in warm light" loading="lazy">
+          </div>
+          <div class="work-caption">
+            <h3>Android launcher</h3>
+            <p>Android · Upcoming</p>
+          </div>
+        </a>
+
+        <a class="work-item reveal" href="projects/motchi.html">
+          <div class="work-media">
+            <img src="assets/motchi.jpg" alt="Small round mint coloured character mascot" loading="lazy">
+          </div>
+          <div class="work-caption">
+            <h3>motchi</h3>
+            <p>Discord bot · In development</p>
+          </div>
+        </a>
+
+        <a class="work-item reveal" href="projects/future.html">
+          <div class="work-media">
+            <img src="assets/future.jpg" alt="Translucent folded glass form in peach and lilac" loading="lazy">
+          </div>
+          <div class="work-caption">
+            <h3>Future projects</h3>
+            <p>Workshop · Planned</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div class="about-media reveal">
+        <img src="assets/about.jpg" alt="Clouds at dawn seen through an aircraft window" loading="lazy">
+      </div>
+
+      <div class="about-copy reveal">
+        <h2 class="display" id="about-title">I build the sim, and the things around it.</h2>
+        <p>
+          Aviaworks is where the aircraft live. The Aircraft Simulator is built system by
+          system, with cockpits that match the manuals, so you can learn from it and not
+          only look at it.
         </p>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#waitlist">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4.5 8 7.5 5 7.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Join the waitlist
-          </a>
-          <a class="btn btn-ghost" href="#features">
-            What's inside
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-
-        <dl class="hero-meta">
-          <div>
-            <dt>Devices</dt>
-            <dd>14 officially supported</dd>
-          </div>
-          <div>
-            <dt>Telemetry</dt>
-            <dd>zero endpoints</dd>
-          </div>
-          <div>
-            <dt>Source</dt>
-            <dd>GPL-3.0, on GitHub</dd>
-          </div>
-        </dl>
-      </div>
-
-      <!-- CSS phone mockup -->
-      <div class="phone-stage" aria-hidden="true">
-        <div class="phone">
-          <div class="phone-frame">
-            <div class="phone-screen">
-              <div class="phone-status">
-                <span>9:41</span>
-                <span class="phone-status-icons">
-                  <svg viewBox="0 0 24 14" width="22" height="13"><path d="M1 12h2V9H1v3Zm4 0h2V7H5v5Zm4 0h2V4H9v8Zm4 0h2V1h-2v11Z" fill="currentColor"/></svg>
-                  <svg viewBox="0 0 24 14" width="22" height="13"><path d="M12 3c3 0 5.7 1.2 7.7 3.1l-1.4 1.4A9 9 0 0 0 12 5a9 9 0 0 0-6.3 2.5L4.3 6.1A10.9 10.9 0 0 1 12 3Zm0 4c1.9 0 3.6.8 4.9 2l-1.4 1.4A5 5 0 0 0 12 9a5 5 0 0 0-3.5 1.4L7.1 9A6.9 6.9 0 0 1 12 7Zm0 4a1.9 1.9 0 0 1 1.4.6L12 13.2l-1.4-1.6A1.9 1.9 0 0 1 12 11Z" fill="currentColor"/></svg>
-                  <svg viewBox="0 0 26 14" width="24" height="13"><rect x="1" y="3" width="20" height="8" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="5" width="14" height="4" rx="1.2" fill="currentColor"/><path d="M23 6v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                </span>
-              </div>
-
-              <div class="phone-lock">
-                <p class="phone-date">Thursday, 4 December</p>
-                <p class="phone-time">9:41</p>
-                <p class="phone-lock-note">
-                  <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5.5 10h13a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5v-8A1.5 1.5 0 0 1 5.5 10Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                  OpalOS 1.6
-                </p>
-              </div>
-
-              <div class="phone-tiles">
-                <span class="tile">
-                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                  Wi-Fi
-                </span>
-                <span class="tile">
-                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 12h3l1.5-2.5L13 14l1.5-2h2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                  82%
-                </span>
-                <span class="tile">
-                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                  Bright
-                </span>
-                <span class="tile">
-                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3a6.5 6.5 0 0 0 0 18 6 6 0 0 1 0-18Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                  Night
-                </span>
-              </div>
-
-              <div class="phone-chips">
-                <span class="chip chip-good">Telemetry: off</span>
-                <span class="chip">ORM ready</span>
-              </div>
-
-              <div class="phone-dock">
-                <span class="dock-dot"></span>
-                <span class="dock-dot"></span>
-                <span class="dock-dot"></span>
-              </div>
-            </div>
-          </div>
-          <div class="phone-shadow"></div>
-        </div>
-        <span class="phone-orbit phone-orbit-a"></span>
-        <span class="phone-orbit phone-orbit-b"></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════ FEATURES ══════════════════ -->
-  <section class="section" id="features" aria-labelledby="features-title">
-    <div class="wrap">
-      <header class="section-head reveal">
-        <p class="kicker">Features</p>
-        <h2 id="features-title">Small operating system. Large opinions.</h2>
-        <p class="section-lede">
-          Every feature in OpalOS starts with the same question: does this respect the
-          person holding the phone? If not, it doesn't ship.
+        <p>
+          Pangea Alliance is the airline side: routes, fleet and one shared name on the map
+          in The Airline Simulator. Between those two, I write motchi to keep my Discord
+          servers running, and a launcher that makes a spare phone answer questions out loud.
         </p>
-      </header>
-
-      <ul class="feature-grid">
-        <li class="feature-card reveal">
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </span>
-          <h3>Quiet by default</h3>
-          <p>
-            Zero analytics, zero crash uploaders, zero ad SDKs. The only thing that leaves
-            your phone is the traffic you ask for — and you can watch it in Settings → Data.
-          </p>
-        </li>
-
-        <li class="feature-card reveal">
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M3 17c3.5-8 14.5-8 18 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="18" r="1.8" fill="currentColor"/></svg>
-          </span>
-          <h3>Aurora Engine</h3>
-          <p>
-            Frame pacing that adapts to the screen you're on, not a synthetic benchmark.
-            Smoother scrolling on 90 Hz panels, gentler on your battery on 60 Hz ones.
-          </p>
-        </li>
-
-        <li class="feature-card reveal">
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="16" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20.5 10v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 12h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </span>
-          <h3>Battery honesty</h3>
-          <p>
-            A percentage that accounts for real drain under your usage, plus a one-screen
-            “where did it go” view. No guessing, no mystery percentages overnight.
-          </p>
-        </li>
-
-        <li class="feature-card reveal">
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-          </span>
-          <h3>Modular core</h3>
-          <p>
-            System apps are separate packages. Remove the calculator, swap the launcher,
-            keep the dialer — the core doesn't care and still boots.
-          </p>
-        </li>
-
-        <li class="feature-card reveal">
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M6.3 6.3l2.8 2.8m5.8 5.8 2.8 2.8m0-11.4-2.8 2.8m-5.8 5.8-2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          </span>
-          <h3>Updates that stick</h3>
-          <p>
-            A/B partitions with verified rollback. Monthly security patches land on the
-            same day for every supported device — no staggered rollout limbo.
-          </p>
-        </li>
-
-        <li class="feature-card reveal">
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="m8 9-4 3 4 3m8-6 4 3-4 3M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <h3>Built in the open</h3>
-          <p>
-            Every commit, every design discussion, every release note. GPL-3.0, patches
-            welcome, and no “coming soon” slide decks standing in for code.
-          </p>
-        </li>
-      </ul>
+        <a class="link-arrow" href="#contact">
+          Say hello
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- ══════════════════ ORM ══════════════════ -->
-  <section class="section section-orm" id="orm" aria-labelledby="orm-title">
+  <section class="services" id="services" aria-labelledby="services-title">
     <div class="wrap">
-      <div class="orm-layout">
-        <div class="orm-copy reveal">
-          <p class="kicker">Opal Recovery Mode</p>
-          <h2 id="orm-title">The safety net is part of the operating system.</h2>
-          <p class="section-lede">
-            ORM is the recovery environment every OpalOS device has out of the box. It runs
-            before Android boots, works with the screen broken, and never needs a computer
-            unless you ask it to.
-          </p>
-
-          <ul class="orm-list">
-            <li>
-              <span class="check" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-              <div>
-                <strong>One-tap reflash</strong>
-                <span>Restore the current build from a signed image on internal storage. No host tools, no cable.</span>
-              </div>
-            </li>
-            <li>
-              <span class="check" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-              <div>
-                <strong>Signature check first</strong>
-                <span>Every image is verified against the Opal Systems release key before a single byte is written.</span>
-              </div>
-            </li>
-            <li>
-              <span class="check" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-              <div>
-                <strong>Your data stays put</strong>
-                <span>Reflashing the system partition never touches photos, messages or app data — unless you explicitly ask it to.</span>
-              </div>
-            </li>
-            <li>
-              <span class="check" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-              <div>
-                <strong>Offline by design</strong>
-                <span>ORM never phones home. It has no network stack beyond what you hand it, so it can't lock you out.</span>
-              </div>
-            </li>
-            <li>
-              <span class="check" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-              <div>
-                <strong>Rescue over ADB, fastboot or Wi-Fi</strong>
-                <span>When you want a hand from a laptop, ORM exposes a documented, opt-in rescue channel.</span>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="recovery-stage reveal" aria-hidden="true">
-          <div class="recovery-window">
-            <div class="rw-bar">
-              <span class="rw-dot"></span><span class="rw-dot"></span><span class="rw-dot"></span>
-              <span class="rw-title">Opal Recovery Mode</span>
-            </div>
-
-            <div class="rw-body">
-              <div class="rw-head">
-                <span class="rw-logo"></span>
-                <div>
-                  <p class="rw-name">ORM 1.6</p>
-                  <p class="rw-sub">build 7c2e5b9 · aurora</p>
-                </div>
-              </div>
-
-              <dl class="rw-table">
-                <div><dt>Image integrity</dt><dd class="ok">verified · ed25519</dd></div>
-                <div><dt>Active slot</dt><dd>b</dd></div>
-                <div><dt>Data preserved</dt><dd class="ok">yes</dd></div>
-                <div><dt>Network</dt><dd>off</dd></div>
-              </dl>
-
-              <ol class="rw-menu">
-                <li><span class="rw-key">1</span>Reboot to system</li>
-                <li><span class="rw-key">2</span>Reflash from internal image</li>
-                <li><span class="rw-key">3</span>Verify signatures</li>
-                <li><span class="rw-key">4</span>Enable rescue channel</li>
-                <li><span class="rw-key">5</span>Wipe data <span class="rw-warn">— keeps nothing</span></li>
-              </ol>
-
-              <p class="rw-footer">vol ± move · power select</p>
-            </div>
-          </div>
-          <span class="recovery-halo"></span>
-        </div>
+      <div class="section-head reveal">
+        <h2 class="display" id="services-title">What I do</h2>
+        <p class="section-meta">Four things, done properly.</p>
       </div>
+
+      <details class="svc reveal" open>
+        <summary>
+          <span class="svc-title"><span class="svc-num">01</span>Flight simulation</span>
+          <span class="svc-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="svc-body">
+          <p>
+            Aircraft systems, handling and performance, checked against the real thing.
+            Built for people who want to understand the machine, not just watch it move.
+          </p>
+        </div>
+      </details>
+
+      <details class="svc reveal">
+        <summary>
+          <span class="svc-title"><span class="svc-num">02</span>Web and tools</span>
+          <span class="svc-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="svc-body">
+          <p>
+            The sites and small tools around the projects: this site, the project tracker
+            behind the login, and the pages each studio and alliance needs.
+          </p>
+        </div>
+      </details>
+
+      <details class="svc reveal">
+        <summary>
+          <span class="svc-title"><span class="svc-num">03</span>Community operations</span>
+          <span class="svc-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="svc-body">
+          <p>
+            Discord servers, alliances and the rules that keep them fair. motchi does what a
+            bot can do, and I do the rest.
+          </p>
+        </div>
+      </details>
+
+      <details class="svc reveal">
+        <summary>
+          <span class="svc-title"><span class="svc-num">04</span>Voice and devices</span>
+          <span class="svc-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="svc-body">
+          <p>
+            An Android launcher that turns a phone or tablet into a device you talk to: it
+            stands on a table and answers out loud, in the way an Amazon Echo works.
+          </p>
+        </div>
+      </details>
     </div>
   </section>
 
-  <!-- ══════════════════ WAITLIST ══════════════════ -->
-  <section class="section section-waitlist" id="waitlist" aria-labelledby="waitlist-title">
+  <section class="section" aria-label="Studio note">
     <div class="wrap">
-      <div class="waitlist-layout">
-        <div class="waitlist-copy reveal">
-          <p class="kicker">Waitlist</p>
-          <h2 id="waitlist-title">Be there when Aurora ships.</h2>
-          <p class="section-lede">
-            1.6 “Aurora” rolls out to invited testers first, device by device. Leave
-            your details and we'll write to you once your phone's build is ready —
-            that one email, nothing else.
-          </p>
-
-          <ol class="waitlist-steps">
-            <li>
-              <span class="step-num" aria-hidden="true">1</span>
-              <div>
-                <strong>You leave your details</strong>
-                <span>Name, email and an optional note. Notes help us pick testers for tricky devices.</span>
-              </div>
-            </li>
-            <li>
-              <span class="step-num" aria-hidden="true">2</span>
-              <div>
-                <strong>We match you to a build</strong>
-                <span>Invites go out in waves, starting with the 14 officially supported devices.</span>
-              </div>
-            </li>
-            <li>
-              <span class="step-num" aria-hidden="true">3</span>
-              <div>
-                <strong>You flash when it's your turn</strong>
-                <span>Your invite carries the signed image and the sha256 for your exact device.</span>
-              </div>
-            </li>
-          </ol>
-        </div>
-
-        <div class="waitlist-panel reveal">
-          <div class="status-bar" role="status">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span class="status-text">
-              <strong>Waitlist open</strong>
-              <span class="status-sep" aria-hidden="true">·</span>
-              1.6 “Aurora” in final testing
-              <span class="status-sep" aria-hidden="true">·</span>
-              invites go out weekly
-            </span>
-          </div>
-
-          <form class="waitlist-form" id="waitlistForm" action="https://formsubmit.co/waitlist@opalsystems.dev" method="POST">
-            <div class="field">
-              <label for="wl-email">Email</label>
-              <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="wl-first">Name</label>
-                <input id="wl-first" name="firstName" type="text" autocomplete="given-name" placeholder="Ada" required>
-              </div>
-              <div class="field">
-                <label for="wl-last">Last name</label>
-                <input id="wl-last" name="lastName" type="text" autocomplete="family-name" placeholder="Lovelace" required>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="wl-notes">Additional notes <span class="optional">optional</span></label>
-              <textarea id="wl-notes" name="notes" rows="3" maxlength="500" placeholder="Your device, and anything we should know."></textarea>
-            </div>
-
-            <button class="btn btn-primary" type="submit">Request an invite</button>
-
-            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-
-            <p class="form-note">
-              We only use your details to send your invite — no newsletter, no sharing.
-              Submissions are delivered by FormSubmit. If the form can't send, write to
-              <a href="mailto:waitlist@opalsystems.dev">waitlist@opalsystems.dev</a>.
-            </p>
-          </form>
-        </div>
-      </div>
+      <blockquote class="note-card reveal">
+        <p>
+          “A simulator is only as good as the boring parts: the checklists, the numbers,
+          the systems nobody films. That is where I spend my time.”
+        </p>
+        <footer>Frederik Birlin, Aviaworks</footer>
+      </blockquote>
     </div>
   </section>
 
-  <!-- ══════════════════ FAQ ══════════════════ -->
-  <section class="section" id="faq" aria-labelledby="faq-title">
-    <div class="wrap wrap-narrow">
-      <header class="section-head reveal">
-        <p class="kicker">FAQ</p>
-        <h2 id="faq-title">The questions we actually get.</h2>
-      </header>
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 class="display contact-title" id="contact-title">
+        Let’s make something <span class="accent">fly</span>
+      </h2>
 
-      <div class="faq-list">
-        <details class="reveal">
-          <summary>Is this just LineageOS with a new name?</summary>
-          <div class="faq-body">
-            <p>
-              No. OpalOS builds on AOSP directly and borrows device trees from the LineageOS
-              project where they exist — the same way most community ROMs start. But Aurora
-              Engine, ORM, the battery model, the settings layout and the system app split are
-              our own code, and our update policy is different.
-            </p>
-          </div>
-        </details>
-
-        <details class="reveal">
-          <summary>Will it void my warranty?</summary>
-          <div class="faq-body">
-            <p>
-              Usually, yes — unlocking the bootloader is a hardware-level change and most
-              manufacturers treat it as outside warranty. Some devices can be relocked, some
-              can't. Check your device page before you start; we list the recovery path for
-              every officially supported phone.
-            </p>
-          </div>
-        </details>
-
-        <details class="reveal">
-          <summary>What exactly is Opal Recovery Mode?</summary>
-          <div class="faq-body">
-            <p>
-              ORM is a small signed environment that boots before Android. It can reflash the
-              system partition from a local image, verify image signatures, and expose an opt-in
-              rescue channel over ADB, fastboot or Wi-Fi. It never connects to the internet on
-              its own and never touches your user data unless you pick the wipe option.
-            </p>
-          </div>
-        </details>
-
-        <details class="reveal">
-          <summary>Can I lose my data?</summary>
-          <div class="faq-body">
-            <p>
-              Flashing system builds does not touch your data. Wiping it is a separate,
-              clearly labelled option in ORM that asks twice and shows you what will be deleted.
-              That said: back up before you flash anything, including ours. Software has bugs.
-            </p>
-          </div>
-        </details>
-
-        <details class="reveal">
-          <summary>Which devices are supported?</summary>
-          <div class="faq-body">
-            <p>
-              Fourteen devices for 1.6 “Aurora”, ranging from 2021 mid-range phones to current
-              flagships. The list lives in the device matrix in the repository, together with
-              known issues and the maintainer responsible for each one.
-            </p>
-          </div>
-        </details>
-
-        <details class="reveal">
-          <summary>Do Google apps work?</summary>
-          <div class="faq-body">
-            <p>
-              By default OpalOS ships without Google services. microG works on most devices and
-              is documented as an optional add-on. Play Services can be installed, but it's
-              unsupported and we won't pretend otherwise — and some banking apps will refuse
-              to run on an unlocked bootloader regardless.
-            </p>
-          </div>
-        </details>
-
-        <details class="reveal">
-          <summary>Is it really free?</summary>
-          <div class="faq-body">
-            <p>
-              Free as in GPL-3.0 and free as in no cost. There's no paid tier, no telemetry
-              to sell and no “Pro” build. If you want to support the work, build a device,
-              send a patch, or fix a bug report.
-            </p>
-          </div>
-        </details>
+      <div class="contact-row">
+        <a class="pill-btn" href="mailto:hello@aviaworks.dev">
+          hello@aviaworks.dev
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="contact-note">Open to messages about the projects.</p>
       </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <input id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" aria-label="Your name" required>
+          <input id="cf-email" name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email" required>
+        </div>
+        <textarea id="cf-message" name="message" placeholder="A few words about the project" aria-label="Message" required></textarea>
+        <button class="btn-send" type="submit">Send</button>
+        <p class="form-hint">This opens your mail app with the message ready. Nothing is sent from this page.</p>
+        <p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
+
 </main>
 
-<!-- ══════════════════ FOOTER / CONTACT ══════════════════ -->
-<footer class="site-footer" id="contact">
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a class="brand" href="#top" aria-label="Back to top">
-          <img class="brand-logo" src="assets/opal-os-logo.png" alt="">
-        </a>
-        <p>
-          A free, community-built mobile OS by Opal Systems. Quiet by default,
-          honest on screen, and open all the way down.
-        </p>
-      </div>
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <a class="brand" href="#top">Frederik Birlin</a>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 
-      <nav class="footer-cols" aria-label="Footer">
-        <div class="footer-col">
-          <h3>Product</h3>
-          <ul>
-            <li><a href="#features">Features</a></li>
-            <li><a href="#orm">Opal Recovery Mode</a></li>
-            <li><a href="#waitlist">Waitlist</a></li>
-            <li><a href="#faq">FAQ</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3>Resources</h3>
-          <ul>
-            <li><a href="#faq">Device matrix</a></li>
-            <li><a href="#waitlist">Build status</a></li>
-            <li><a href="#orm">ORM documentation</a></li>
-            <li><a href="#faq">Changelog</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3>Contact</h3>
-          <ul>
-            <li><a href="mailto:hello@opalsystems.dev">hello@opalsystems.dev</a></li>
-            <li><a href="mailto:press@opalsystems.dev">press@opalsystems.dev</a></li>
-            <li><a href="mailto:security@opalsystems.dev">security@opalsystems.dev</a></li>
-            <li><a href="#contact">Community forum</a></li>
-          </ul>
-        </div>
-      </nav>
+  <div class="wrap footer-bottom">
+    <div class="socials">
+      <a href="https://github.com/frederik-hh">GitHub</a>
+      <a href="mailto:hello@aviaworks.dev">Email</a>
+      <a href="/login.html">Dev dashboard</a>
     </div>
-
-    <div class="footer-bottom">
-      <p>© <span id="year">2026</span> Opal Systems. Built in the open.</p>
-      <p class="fine-print">
-        OpalOS is an independent project and is not affiliated with Google, Android, or any
-        device manufacturer. Android is a trademark of Google LLC.
-      </p>
-    </div>
+    <p>© <span id="year">2026</span> Frederik Birlin</p>
   </div>
 </footer>
 

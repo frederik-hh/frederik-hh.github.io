@@ -129,7 +129,7 @@
       var subject = "Message from " + name;
       var body = message + "\n\n" + name + "\n" + email;
       window.location.href =
-        "mailto:hello@aviaworks.dev?subject=" +
+        "mailto:frederik.opal@protonmail.com?subject=" +
         encodeURIComponent(subject) +
         "&body=" +
         encodeURIComponent(body);

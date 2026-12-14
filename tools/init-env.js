@@ -35,7 +35,7 @@ if (fs.existsSync(envPath) && !force) {
 const salt = crypto.randomBytes(16);
 const hash = crypto.scryptSync(password, salt, 64).toString("hex");
 const secret = crypto.randomBytes(32).toString("hex");
-const user = process.env.DEV_USER || "Frederik Birlin";
+const user = process.env.DEV_USER || "Frederik B";
 
 const env = [
   "# Private dev login. Do not commit this file.",
